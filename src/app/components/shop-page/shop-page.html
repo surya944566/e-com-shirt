@@ -1,0 +1,19 @@
+<div class="page-in">
+  <app-page-hero
+    eyebrow="Shop All"
+    title="The Full"
+    accent="Collection."
+    sub="Every shirt we make, in one place. Premium fabrics, timeless silhouettes and fits made for real life."
+  ></app-page-hero>
+
+  <div class="container page-body">
+    <div class="catalog-grid">
+      <app-product-card
+        *ngFor="let product of products; let i = index"
+        [product]="product"
+        data-reveal="fade-up"
+        [delay]="(i % 4) * 90"
+      ></app-product-card>
+    </div>
+  </div>
+</div>

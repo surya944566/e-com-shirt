@@ -1,0 +1,255 @@
+:host {
+  display: block;
+}
+
+.profile__head {
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.profile__title {
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.profile__sub {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.profile__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-bottom: clamp(4rem, 9vw, 6.5rem);
+}
+
+.profile__side {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  align-self: start;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile__user {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.4rem 0.4rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.9rem;
+}
+
+.profile__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.profile__avatar--lg {
+  width: 52px;
+  height: 52px;
+  font-size: 1.25rem;
+}
+
+.profile__user-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.profile__user-email {
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+
+.profile__nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.profile__nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.profile__nav-item:hover {
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.profile__nav-item.is-active {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.profile__nav-arrow {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.profile__nav-item:hover .profile__nav-arrow {
+  opacity: 0.6;
+}
+
+.profile__nav-item--logout {
+  color: #a3412f;
+  margin-top: 0.5rem;
+}
+
+.profile__nav-item--logout:hover {
+  background: #f6ebe7;
+  color: #7c2d1e;
+}
+
+.profile__tab {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.profile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.profile__section-head {
+  margin-bottom: 0.5rem;
+}
+
+.profile__section-head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.profile__section-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.profile__section-sub {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.profile__wish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.settings .field {
+  margin-bottom: 0.9rem;
+}
+
+.profile__pwd-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 1024px) {
+  .profile__layout {
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .profile__side {
+    position: sticky;
+    top: 96px;
+  }
+
+  .profile__nav {
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .profile__nav-item {
+    width: 100%;
+    padding: 0.78rem 1rem;
+  }
+
+  .profile__nav-arrow {
+    opacity: 0;
+  }
+
+  .profile__nav-item.is-active .profile__nav-arrow,
+  .profile__nav-item:hover .profile__nav-arrow {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 900px) {
+  .profile__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .profile__wish-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile__wish-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile__pwd-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-card__body {
+    flex-wrap: wrap;
+  }
+
+  .order-card__view {
+    width: 100%;
+  }
+}

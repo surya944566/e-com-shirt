@@ -1,0 +1,20 @@
+<section class="section collections" id="collections">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="fade-up">Collections</p>
+      <h2 class="section-title" data-reveal="fade-up" [delay]="90">
+        Find Your <span class="accent">Everyday</span> Essential.
+      </h2>
+    </div>
+
+    <div class="collections__grid">
+      <app-collection-card
+        *ngFor="let collection of collections; let i = index"
+        [collection]="collection"
+        [wide]="i === 0"
+        data-reveal="fade-up"
+        [delay]="i * 110"
+      ></app-collection-card>
+    </div>
+  </div>
+</section>

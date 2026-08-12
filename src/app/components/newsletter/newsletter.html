@@ -1,0 +1,41 @@
+<section class="section newsletter">
+  <div class="container">
+    <div class="newsletter__card" data-reveal="zoom-in">
+      <div class="newsletter__inner">
+        <p class="eyebrow eyebrow--center newsletter__eyebrow">Join the list</p>
+        <h2 class="section-title newsletter__title">Stay in the <span class="accent">Loop.</span></h2>
+        <p class="newsletter__desc">
+          Get first access to new collections, exclusive offers and style updates — no spam,
+          ever.
+        </p>
+
+        <form class="newsletter__form" (ngSubmit)="subscribe()" *ngIf="!subscribed">
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input
+            id="newsletter-email"
+            class="newsletter__input"
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            [(ngModel)]="email"
+            [class.has-error]="error"
+            required
+          />
+          <button type="submit" class="btn btn--primary newsletter__btn">
+            Subscribe <ui-icon name="arrow-right" size="17"></ui-icon>
+          </button>
+        </form>
+
+        <p class="newsletter__error" *ngIf="error">Please enter a valid email address.</p>
+
+        <p class="newsletter__success" *ngIf="subscribed" role="status">
+          <ui-icon name="check" size="16"></ui-icon>
+          You&rsquo;re in! Welcome to the EVERMADE list.
+        </p>
+
+        <p class="newsletter__fine">By subscribing you agree to our privacy policy.</p>
+      </div>
+    </div>
+  </div>
+</section>

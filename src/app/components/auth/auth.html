@@ -1,0 +1,99 @@
+<div class="auth page-in">
+  <div class="container">
+    <div class="auth__layout">
+      <div class="auth__media" data-reveal="fade-right">
+        <div class="auth__media-frame">
+          <img
+            src="https://images.unsplash.com/photo-1598961942613-ba897716405b?w=1200&q=80&auto=format&fit=crop"
+            alt="Premium EVERMADE shirt in soft cotton"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="auth__media-card">
+            <p class="auth__media-eyebrow">EVERMADE</p>
+            <p class="auth__media-title">
+              Made to wear.<br />Made to last.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth__panel" data-reveal="fade-left" [delay]="120">
+        <button type="button" class="auth__logo" (click)="goHome()" aria-label="EVERMADE home">
+          EVER<span>MADE</span>
+        </button>
+
+        <p class="eyebrow auth__eyebrow">Welcome back</p>
+        <h1 class="auth__title">Sign in to your account.</h1>
+        <p class="auth__desc">
+          Access your orders, wishlist and personalized shopping experience.
+        </p>
+
+        <form class="auth__form" (ngSubmit)="onSubmit()" novalidate>
+          <label class="field">
+            <span class="field__label">Username / Email</span>
+            <span class="field__control">
+              <ui-icon name="user" size="17"></ui-icon>
+              <input
+                class="input"
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                [(ngModel)]="username"
+                required
+              />
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Password</span>
+            <span class="field__control">
+              <ui-icon name="lock" size="17"></ui-icon>
+              <input
+                class="input"
+                [type]="showPassword ? 'text' : 'password'"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                [(ngModel)]="password"
+                required
+              />
+              <button
+                type="button"
+                class="field__toggle"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                (click)="showPassword = !showPassword"
+              >
+                <ui-icon [name]="showPassword ? 'eye-off' : 'eye'" size="18"></ui-icon>
+              </button>
+            </span>
+          </label>
+
+          <div class="auth__row">
+            <label class="check">
+              <input type="checkbox" name="remember" [(ngModel)]="remember" />
+              <span class="check__box">
+                <ui-icon name="check" size="12"></ui-icon>
+              </span>
+              <span>Remember me</span>
+            </label>
+            <a class="auth__forgot" href="#" (click)="$event.preventDefault()">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn--primary auth__submit">
+            Sign In
+            <ui-icon name="arrow-right" size="17"></ui-icon>
+          </button>
+        </form>
+
+        <p class="auth__switch">
+          Don't have an account?
+          <a class="auth__link" routerLink="/register">Create Account</a>
+        </p>
+
+        <p class="auth__hint">Demo access &middot; username: <strong>user</strong> &middot; password: <strong>user@123</strong></p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<section class="section testimonials" id="reviews">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow eyebrow--center" data-reveal="fade-up">Customer stories</p>
+      <h2 class="section-title" data-reveal="fade-up" [delay]="80">
+        Worn. Loved. <span class="accent">Repeated.</span>
+      </h2>
+    </div>
+
+    <div class="testimonials__grid">
+      <figure class="testimonial" *ngFor="let t of testimonials; let i = index" data-reveal="fade-up" [delay]="i * 120">
+        <div class="testimonial__stars" aria-label="Rated 5 out of 5">
+          <ui-icon *ngFor="let star of [0, 1, 2, 3, 4]" name="star" size="15" [filled]="true"></ui-icon>
+        </div>
+
+        <blockquote class="testimonial__quote">&ldquo;{{ t.quote }}&rdquo;</blockquote>
+
+        <figcaption class="testimonial__author">
+          <span class="testimonial__avatar" aria-hidden="true">{{ t.initials }}</span>
+          <span class="testimonial__meta">
+            <strong>{{ t.name }}</strong>
+            <span class="testimonial__verified">
+              <ui-icon name="check" size="11"></ui-icon>
+              Verified Buyer · {{ t.city }}
+            </span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

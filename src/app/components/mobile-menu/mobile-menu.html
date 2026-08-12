@@ -1,0 +1,38 @@
+<div class="menu" [class.is-open]="open">
+  <div class="menu__backdrop" (click)="close.emit()"></div>
+
+  <aside class="menu__panel" aria-label="Mobile navigation" [class.is-open]="open">
+    <div class="menu__top">
+      <a routerLink="/" class="menu__logo" (click)="close.emit()">EVER<span>MADE</span></a>
+      <button type="button" class="menu__close" aria-label="Close menu" (click)="close.emit()">
+        <ui-icon name="x" size="24"></ui-icon>
+      </button>
+    </div>
+
+    <nav class="menu__nav">
+      <a
+        *ngFor="let link of links; let i = index"
+        [routerLink]="link.route"
+        class="menu__link"
+        [style.transition-delay]="(open ? 80 + i * 55 : 0) + 'ms'"
+        (click)="close.emit()"
+      >
+        <span class="menu__index">0{{ i + 1 }}</span>
+        {{ link.label }}
+      </a>
+
+      <div class="menu__utility" [style.transition-delay]="(open ? 80 + links.length * 55 : 0) + 'ms'">
+        <button type="button" class="menu__util-link" *ngFor="let item of utility" (click)="navigate(item.route, item.fragment)">
+          <ui-icon [name]="item.label === 'Wishlist' ? 'heart' : item.label === 'Profile' ? 'user' : 'bag'" size="17"></ui-icon>
+          {{ item.label }}
+          <ui-icon name="chevron-right" size="16"></ui-icon>
+        </button>
+      </div>
+    </nav>
+
+    <div class="menu__footer">
+      <a routerLink="/shop" class="btn btn--primary menu__cta" (click)="close.emit()">Shop Now</a>
+      <p class="menu__footnote">Free shipping on orders over ₹1,999</p>
+    </div>
+  </aside>
+</div>

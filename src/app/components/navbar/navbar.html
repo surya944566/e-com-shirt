@@ -1,0 +1,48 @@
+<header class="nav" [class.is-scrolled]="scrolled()">
+  <div class="container nav__inner">
+    <a routerLink="/" class="nav__logo" aria-label="EVERMADE home">
+      EVER<span>MADE</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a
+        *ngFor="let link of links"
+        [routerLink]="link.route"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: link.exact === true }"
+        class="nav__link"
+      >
+        {{ link.label }}
+      </a>
+    </nav>
+
+    <div class="nav__actions">
+      <button type="button" class="nav__icon-btn" aria-label="Search">
+        <ui-icon name="search" size="20"></ui-icon>
+      </button>
+      <a class="nav__icon-btn nav__icon-btn--desktop" [routerLink]="['/profile']" fragment="wishlist" aria-label="Wishlist">
+        <ui-icon name="heart" size="20"></ui-icon>
+        <span *ngIf="shop.wishlistCount() > 0" class="nav__count">{{ shop.wishlistCount() }}</span>
+      </a>
+      <a class="nav__icon-btn" routerLink="/cart" aria-label="Shopping bag">
+        <ui-icon name="bag" size="20"></ui-icon>
+        <span class="nav__count" [class.is-bump]="bump()">{{ shop.cartCount() }}</span>
+      </a>
+      <a
+        class="nav__icon-btn nav__icon-btn--desktop"
+        [routerLink]="auth.isAuthenticated() ? '/profile' : '/login'"
+        aria-label="Account"
+      >
+        <ui-icon name="user" size="20"></ui-icon>
+      </a>
+
+      <a routerLink="/shop" class="btn btn--primary nav__cta">Shop Now</a>
+
+      <button type="button" class="nav__icon-btn nav__hamburger" aria-label="Open menu" (click)="openMenu()">
+        <ui-icon name="menu" size="22"></ui-icon>
+      </button>
+    </div>
+  </div>
+</header>
+
+<app-mobile-menu [open]="menuOpen()" (close)="menuOpen.set(false)"></app-mobile-menu>

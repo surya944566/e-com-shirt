@@ -1,0 +1,30 @@
+<app-loading-screen *ngIf="loading" (done)="onLoadDone()"></app-loading-screen>
+
+<app-hero [loaded]="loaded"></app-hero>
+
+<app-announcement-bar></app-announcement-bar>
+
+<app-collection-section></app-collection-section>
+
+<app-product-grid
+  id="shop"
+  eyebrow="Best Sellers"
+  title="Made for Your"
+  accent="Rotation."
+  subtitle="The shirts our customers reach for again and again — in signature fabrics and everyday fits."
+  [products]="bestSellers"
+></app-product-grid>
+
+<app-style-section></app-style-section>
+
+<app-new-arrivals></app-new-arrivals>
+
+<app-promo-banner></app-promo-banner>
+
+<app-features></app-features>
+
+<app-testimonials></app-testimonials>
+
+<app-lookbook></app-lookbook>
+
+<app-newsletter></app-newsletter>

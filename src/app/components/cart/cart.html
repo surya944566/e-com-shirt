@@ -1,0 +1,122 @@
+<div class="cart-page page-in">
+  <div class="container">
+    <header class="cart-head">
+      <p class="eyebrow" data-reveal="fade-up">Shopping Bag</p>
+      <h1 class="cart-head__title" data-reveal="fade-up" [delay]="80">Your Cart</h1>
+      <p class="cart-head__sub" data-reveal="fade-up" [delay]="150">Review your selections before checkout.</p>
+    </header>
+
+    <ng-container *ngIf="items.length; else emptyCart">
+      <div class="cart-layout">
+        <section class="cart-items" data-reveal="fade-up">
+          <article *ngFor="let item of items" class="cart-item">
+            <a class="cart-item__media" [routerLink]="['/product', item.product.id]">
+              <img [src]="item.product.image" [alt]="item.product.alt" loading="lazy" decoding="async" />
+            </a>
+
+            <div class="cart-item__body">
+              <div class="cart-item__top">
+                <div>
+                  <h2 class="cart-item__name">
+                    <a [routerLink]="['/product', item.product.id]">{{ item.product.name }}</a>
+                  </h2>
+                  <p class="cart-item__variant">{{ item.product.subtitle }}</p>
+                  <p *ngIf="item.size" class="cart-item__size">Size {{ item.size }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="cart-item__remove"
+                  aria-label="Remove {{ item.product.name }} from cart"
+                  (click)="removeItem(item.product.id)"
+                >
+                  <ui-icon name="trash" size="18"></ui-icon>
+                </button>
+              </div>
+
+              <div class="cart-item__bottom">
+                <div class="qty">
+                  <button
+                    type="button"
+                    class="qty__btn"
+                    aria-label="Decrease quantity"
+                    [disabled]="item.qty <= 1"
+                    (click)="updateQty(item.product.id, -1)"
+                  >
+                    <ui-icon name="minus" size="16"></ui-icon>
+                  </button>
+                  <span class="qty__value">{{ item.qty }}</span>
+                  <button
+                    type="button"
+                    class="qty__btn"
+                    aria-label="Increase quantity"
+                    (click)="updateQty(item.product.id, 1)"
+                  >
+                    <ui-icon name="plus" size="16"></ui-icon>
+                  </button>
+                </div>
+
+                <div class="cart-item__price">
+                  <span class="cart-item__line-total">₹{{ (item.product.price * item.qty).toLocaleString('en-IN') }}</span>
+                  <span *ngIf="item.product.originalPrice" class="cart-item__unit">
+                    ₹{{ item.product.price.toLocaleString('en-IN') }} each
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <a class="cart-items__continue u-link" routerLink="/shop">
+            Continue Shopping
+          </a>
+        </section>
+
+        <aside class="cart-summary" data-reveal="fade-left" [delay]="120">
+          <div class="cart-summary__card">
+            <h2 class="cart-summary__title">Order Summary</h2>
+
+            <div class="cart-summary__rows">
+              <div class="cart-summary__row">
+                <span>Subtotal</span>
+                <span>₹{{ subtotal.toLocaleString('en-IN') }}</span>
+              </div>
+              <div class="cart-summary__row">
+                <span>Shipping</span>
+                <span class="cart-summary__free">FREE</span>
+              </div>
+              <div *ngIf="discount > 0" class="cart-summary__row cart-summary__row--discount">
+                <span>Discount</span>
+                <span>-₹{{ discount.toLocaleString('en-IN') }}</span>
+              </div>
+            </div>
+
+            <div class="cart-summary__total">
+              <span>Total</span>
+              <span>₹{{ total.toLocaleString('en-IN') }}</span>
+            </div>
+
+            <button type="button" class="btn btn--primary cart-summary__cta" (click)="checkout()">
+              Proceed to Checkout <ui-icon name="arrow-right" size="16"></ui-icon>
+            </button>
+            <a class="cart-summary__secondary" routerLink="/shop">Continue Shopping</a>
+
+            <p class="cart-summary__note">
+              <ui-icon name="shield" size="15"></ui-icon>
+              Secure checkout &middot; Free returns within 15 days
+            </p>
+          </div>
+        </aside>
+      </div>
+    </ng-container>
+
+    <ng-template #emptyCart>
+      <div class="empty" data-reveal="zoom-in">
+        <span class="empty__icon"><ui-icon name="bag" size="34"></ui-icon></span>
+        <h2 class="empty__title">Your cart is feeling a little empty.</h2>
+        <p class="empty__desc">Discover premium shirts made for everyday style.</p>
+        <button type="button" class="btn btn--primary" (click)="explore()">
+          Explore Collection <ui-icon name="arrow-right" size="16"></ui-icon>
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

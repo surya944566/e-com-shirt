@@ -1,0 +1,75 @@
+<article class="product-card" [class.is-added]="added">
+  <div class="product-card__media">
+    <a class="product-card__media-link" [routerLink]="['/product', product.id]" [attr.aria-label]="'View ' + product.name">
+      <img
+        [src]="product.image"
+        [alt]="product.alt"
+        loading="lazy"
+        decoding="async"
+        width="600"
+        height="750"
+      />
+    </a>
+
+    <div class="product-card__badges">
+      <span *ngIf="product.badge" class="product-card__badge" [class.is-new]="product.badge === 'NEW'">
+        {{ product.badge }}
+      </span>
+      <span *ngIf="discount > 0" class="product-card__badge product-card__badge--sale">
+        -{{ discount }}%
+      </span>
+    </div>
+
+    <button
+      type="button"
+      class="product-card__wish"
+      [class.is-wished]="wished"
+      [attr.aria-pressed]="wished"
+      [attr.aria-label]="(wished ? 'Remove from wishlist: ' : 'Add to wishlist: ') + product.name"
+      (click)="toggleWish()"
+    >
+      <ui-icon name="heart" size="18" [filled]="wished"></ui-icon>
+    </button>
+
+    <div class="product-card__overlay" aria-hidden="true"></div>
+  </div>
+
+  <div class="product-card__body">
+    <div class="product-card__meta">
+      <h3 class="product-card__name">
+        <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+      </h3>
+      <div class="product-card__rating" [attr.aria-label]="product.rating + ' out of 5 stars'">
+        <ui-icon *ngFor="let star of [0, 1, 2, 3, 4]" name="star" size="12" [filled]="true"></ui-icon>
+        <span>{{ product.rating.toFixed(1) }}</span>
+      </div>
+    </div>
+
+    <p class="product-card__subtitle">{{ product.subtitle }}</p>
+
+    <div *ngIf="product.colors && product.colors.length" class="product-card__colors">
+      <span class="product-card__swatch" *ngFor="let color of product.colors"
+            [style.background]="color" [attr.aria-label]="'Colour option'"></span>
+    </div>
+
+    <div class="product-card__row">
+      <div class="product-card__price">
+        <span class="product-card__price-now">₹{{ product.price.toLocaleString('en-IN') }}</span>
+        <span *ngIf="product.originalPrice" class="product-card__price-was">
+          ₹{{ product.originalPrice.toLocaleString('en-IN') }}
+        </span>
+      </div>
+
+      <button type="button" class="product-card__add" (click)="addToCart()">
+        <ng-container *ngIf="!added">
+          Add to Cart
+          <ui-icon name="bag" size="15"></ui-icon>
+        </ng-container>
+        <ng-container *ngIf="added">
+          <ui-icon name="check" size="15"></ui-icon>
+          Added
+        </ng-container>
+      </button>
+    </div>
+  </div>
+</article>

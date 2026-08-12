@@ -1,0 +1,145 @@
+<div class="product-page page-in" *ngIf="product">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <button type="button" class="breadcrumb__back" (click)="back()">
+        <ui-icon name="chevron-left" size="18"></ui-icon>
+      </button>
+      <a routerLink="/" class="breadcrumb__link">Home</a>
+      <span class="breadcrumb__sep">/</span>
+      <a routerLink="/shop" class="breadcrumb__link">Shop</a>
+      <span class="breadcrumb__sep">/</span>
+      <span class="breadcrumb__current">{{ product.name }}</span>
+    </nav>
+
+    <div class="product-layout">
+      <div class="product-gallery" data-reveal="fade-right">
+        <div class="product-gallery__frame">
+          <img [src]="product.image" [alt]="product.alt" loading="eager" decoding="async" />
+          <div class="gallery-badges">
+            <span *ngIf="product.badge" class="gallery-badge" [class.gallery-badge--new]="product.badge === 'NEW'">
+              {{ product.badge }}
+            </span>
+            <span *ngIf="discount > 0" class="gallery-badge gallery-badge--sale">
+              -{{ discount }}%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-info" data-reveal="fade-left" [delay]="100">
+        <p class="eyebrow">EVERMADE &middot; {{ product.subtitle }}</p>
+        <h1 class="product-info__title">{{ product.name }}</h1>
+
+        <div class="product-info__rating" [attr.aria-label]="product.rating + ' out of 5 stars'">
+          <ui-icon *ngFor="let star of stars" name="star" size="15" [filled]="true"></ui-icon>
+          <span>{{ product.rating.toFixed(1) }}</span>
+          <span class="product-info__reviews">({{ reviewsCount }} reviews)</span>
+        </div>
+
+        <div class="product-info__price">
+          <span class="product-info__price-now">₹{{ product.price.toLocaleString('en-IN') }}</span>
+          <span *ngIf="product.originalPrice" class="product-info__price-was">
+            ₹{{ product.originalPrice.toLocaleString('en-IN') }}
+          </span>
+          <span *ngIf="discount > 0" class="product-info__save">Save {{ discount }}%</span>
+        </div>
+
+        <p class="product-info__desc">
+          {{ product.description }}
+        </p>
+
+        <!-- Color -->
+        <div class="option" *ngIf="product.colors?.length">
+          <div class="option__head">
+            <span class="option__label">Colour</span>
+            <span class="option__value">{{ selectedColorLabel }}</span>
+          </div>
+          <div class="option__colors">
+            <button
+              *ngFor="let color of product.colors"
+              type="button"
+              class="swatch"
+              [class.is-active]="selectedColor === color"
+              [style.background]="color"
+              [attr.aria-label]="'Select colour'"
+              (click)="selectedColor = color"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Size -->
+        <div class="option">
+          <div class="option__head">
+            <span class="option__label">Size</span>
+            <a class="option__guide" href="#" (click)="$event.preventDefault()">Size guide</a>
+          </div>
+          <div class="option__sizes">
+            <button
+              *ngFor="let size of sizes"
+              type="button"
+              class="size-btn"
+              [class.is-active]="selectedSize === size"
+              (click)="selectedSize = size"
+            >
+              {{ size }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantity + actions -->
+        <div class="product-info__buy">
+          <div class="qty product-info__qty">
+            <button type="button" class="qty__btn" aria-label="Decrease quantity" [disabled]="qty <= 1" (click)="qty = qty - 1">
+              <ui-icon name="minus" size="16"></ui-icon>
+            </button>
+            <span class="qty__value">{{ qty }}</span>
+            <button type="button" class="qty__btn" aria-label="Increase quantity" (click)="qty = qty + 1">
+              <ui-icon name="plus" size="16"></ui-icon>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn--primary product-info__cta" (click)="addToCart()">
+            <ui-icon name="bag" size="17"></ui-icon>
+            Add to Cart
+          </button>
+        </div>
+
+        <button type="button" class="btn btn--outline product-info__buy-now" (click)="buyNow()">
+          Buy Now
+        </button>
+
+        <button
+          type="button"
+          class="product-info__wish"
+          [class.is-wished]="wished"
+          [attr.aria-pressed]="wished"
+          (click)="toggleWish()"
+        >
+          <ui-icon name="heart" size="18" [filled]="wished"></ui-icon>
+          {{ wished ? 'Saved to Wishlist' : 'Add to Wishlist' }}
+        </button>
+
+        <ul class="product-info__perks">
+          <li><ui-icon name="truck" size="17"></ui-icon> Free shipping on orders over ₹1,999</li>
+          <li><ui-icon name="returns" size="17"></ui-icon> 15-day easy returns</li>
+          <li><ui-icon name="shield" size="17"></ui-icon> Secure payments</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="related">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal="fade-up">You may also like</p>
+        <h2 class="section-title" data-reveal="fade-up" [delay]="90">Pairs <span class="accent">Well.</span></h2>
+      </div>
+      <div class="related__grid">
+        <app-product-card
+          *ngFor="let product of related; let i = index"
+          [product]="product"
+          data-reveal="fade-up"
+          [delay]="i * 100"
+        ></app-product-card>
+      </div>
+    </section>
+  </div>
+</div>

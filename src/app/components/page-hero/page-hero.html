@@ -1,0 +1,9 @@
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow page-hero__eyebrow" data-reveal="fade-up">{{ eyebrow }}</p>
+    <h1 class="page-hero__title" data-reveal="fade-up" [delay]="80">
+      {{ title }}<span *ngIf="accent" class="accent"> {{ accent }}</span>
+    </h1>
+    <p *ngIf="sub" class="page-hero__sub" data-reveal="fade-up" [delay]="160">{{ sub }}</p>
+  </div>
+</header>

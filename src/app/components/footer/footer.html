@@ -1,0 +1,41 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="footer__logo">EVER<span>MADE</span></a>
+        <p class="footer__desc">
+          Premium everyday shirts crafted from refined fabrics and timeless silhouettes.
+          Made to wear. Made to last.
+        </p>
+        <ul class="footer__socials">
+          <li *ngFor="let social of socials">
+            <a
+              href="#"
+              [attr.aria-label]="'Follow us on ' + social.name"
+              [title]="social.name"
+            >
+              <ui-icon [name]="social.icon" size="18"></ui-icon>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" *ngFor="let column of columns" [attr.aria-label]="column.heading">
+        <h3 class="footer__heading">{{ column.heading }}</h3>
+        <ul class="footer__list">
+          <li *ngFor="let link of column.links">
+            <a href="#" class="footer__link">{{ link }}</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2026 EVERMADE. All rights reserved.</p>
+      <div class="footer__legal">
+        <a href="#" class="footer__link">Privacy Policy</a>
+        <a href="#" class="footer__link">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

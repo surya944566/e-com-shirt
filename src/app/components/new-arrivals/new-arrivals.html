@@ -1,0 +1,24 @@
+<section class="section arrivals" id="new-arrivals">
+  <div class="container">
+    <div class="arrivals__head">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal="fade-up">Just landed</p>
+        <h2 class="section-title" data-reveal="fade-up" [delay]="90">
+          Freshly <span class="accent">Arrived.</span>
+        </h2>
+      </div>
+      <a href="#shop" class="btn btn--ghost arrivals__link" data-reveal="fade-up" [delay]="150">
+        View All <ui-icon name="arrow-right" size="16"></ui-icon>
+      </a>
+    </div>
+
+    <div class="arrivals__rail">
+      <app-product-card
+        *ngFor="let product of products; let i = index"
+        [product]="product"
+        data-reveal="fade-up"
+        [delay]="i * 110"
+      ></app-product-card>
+    </div>
+  </div>
+</section>

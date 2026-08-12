@@ -1,0 +1,21 @@
+<div class="page-in">
+  <app-page-hero
+    eyebrow="Collections"
+    title="Find Your"
+    accent="Everyday Essential."
+    sub="Four distinct edits, one standard of craftsmanship. Explore the pieces that define the EVERMADE wardrobe."
+  ></app-page-hero>
+
+  <app-collection-section></app-collection-section>
+
+  <div class="container page-body" style="padding-top: 0">
+    <div class="catalog-grid">
+      <app-product-card
+        *ngFor="let product of collections; let i = index"
+        [product]="product"
+        data-reveal="fade-up"
+        [delay]="(i % 4) * 90"
+      ></app-product-card>
+    </div>
+  </div>
+</div>

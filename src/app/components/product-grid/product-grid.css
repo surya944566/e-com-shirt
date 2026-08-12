@@ -1,0 +1,11 @@
+.products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.9rem);
+}
+
+@media (min-width: 1024px) {
+  .products__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

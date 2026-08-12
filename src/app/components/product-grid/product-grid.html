@@ -1,0 +1,22 @@
+<section class="section products" [id]="id">
+  <div class="container">
+    <div class="products__head">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal="fade-up">{{ eyebrow }}</p>
+        <h2 class="section-title" data-reveal="fade-up" [delay]="90">
+          {{ title }} <span *ngIf="accent" class="accent">{{ accent }}</span>
+        </h2>
+        <p *ngIf="subtitle" class="section-sub" data-reveal="fade-up" [delay]="170">{{ subtitle }}</p>
+      </div>
+    </div>
+
+    <div class="products__grid">
+      <app-product-card
+        *ngFor="let product of products; let i = index"
+        [product]="product"
+        data-reveal="fade-up"
+        [delay]="i * 100"
+      ></app-product-card>
+    </div>
+  </div>
+</section>

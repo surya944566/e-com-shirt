@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth__form .field {
+  margin-bottom: 0.9rem;
+}
+
+.auth__submit {
+  margin-top: 0.6rem;
+}

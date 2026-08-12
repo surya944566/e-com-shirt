@@ -1,0 +1,33 @@
+<section class="section lookbook" id="lookbook">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow eyebrow--center" data-reveal="fade-up">@evermade</p>
+      <h2 class="section-title" data-reveal="fade-up" [delay]="80">
+        The Everyday <span class="accent">Lookbook</span>
+      </h2>
+      <p class="section-sub" data-reveal="fade-up" [delay]="150">
+        Tag us in your fits — the best looks get featured every week.
+      </p>
+    </div>
+
+    <div class="lookbook__grid">
+      <a
+        *ngFor="let image of images; let i = index"
+        [attr.href]="'https://instagram.com/evermade'"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="lookbook__tile"
+        [attr.aria-label]="'View ' + image.alt + ' on Instagram'"
+        data-reveal="fade-up"
+        [delay]="i * 80"
+      >
+        <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async" width="600" height="600" />
+        <span class="lookbook__shade" aria-hidden="true"></span>
+        <span class="lookbook__overlay">
+          <ui-icon name="instagram" size="22"></ui-icon>
+          <span>@evermade</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

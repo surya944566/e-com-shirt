@@ -1,0 +1,443 @@
+<div class="profile page-in">
+  <div class="container">
+    <header class="profile__head">
+      <div>
+        <p class="eyebrow">My Account</p>
+        <h1 class="profile__title">Good to see you, {{ displayName }}.</h1>
+        <p class="profile__sub">Manage your account and keep track of your orders.</p>
+      </div>
+    </header>
+
+    <div class="profile__layout">
+      <aside class="profile__side" data-reveal="fade-right">
+        <div class="profile__user">
+          <div class="profile__avatar profile__avatar--lg">{{ initial }}</div>
+          <div class="profile__user-meta">
+            <p class="profile__user-name">Welcome, {{ displayName }}</p>
+            <p class="profile__user-email">{{ profile.email }}</p>
+          </div>
+        </div>
+
+        <nav class="profile__nav" aria-label="Account sections">
+          <button
+            *ngFor="let item of navItems"
+            type="button"
+            class="profile__nav-item"
+            [class.is-active]="activeTab === item.id"
+            (click)="setTab(item.id)"
+          >
+            <ui-icon [name]="item.icon" size="18"></ui-icon>
+            <span>{{ item.label }}</span>
+            <ui-icon name="chevron-right" size="16" class="profile__nav-arrow"></ui-icon>
+          </button>
+        </nav>
+
+        <button type="button" class="profile__nav-item profile__nav-item--logout" (click)="logout()">
+          <ui-icon name="log-out" size="18"></ui-icon>
+          <span>Logout</span>
+        </button>
+      </aside>
+
+      <main class="profile__content">
+        <!-- ===================== Overview ===================== -->
+        <section *ngIf="activeTab === 'overview'" class="profile__tab" data-reveal="fade-up">
+          <div class="profile__stats">
+            <div class="stat">
+              <span class="stat__icon"><ui-icon name="package" size="20"></ui-icon></span>
+              <div>
+                <p class="stat__value">{{ totalOrders }}</p>
+                <p class="stat__label">Total Orders</p>
+              </div>
+            </div>
+            <div class="stat">
+              <span class="stat__icon"><ui-icon name="heart" size="20"></ui-icon></span>
+              <div>
+                <p class="stat__value">{{ shop.wishlistCount() }}</p>
+                <p class="stat__label">Wishlist</p>
+              </div>
+            </div>
+            <div class="stat">
+              <span class="stat__icon"><ui-icon name="bag" size="20"></ui-icon></span>
+              <div>
+                <p class="stat__value">{{ shop.cartCount() }}</p>
+                <p class="stat__label">Cart Items</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel profile__info">
+            <div class="panel__head">
+              <h2 class="panel__title">Personal Information</h2>
+              <button type="button" class="btn btn--outline" (click)="openEdit()">
+                <ui-icon name="pencil" size="15"></ui-icon>
+                Edit Profile
+              </button>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label"><ui-icon name="user" size="16"></ui-icon> Name</span>
+              <span class="info-row__value">{{ profile.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label"><ui-icon name="shirt" size="16"></ui-icon> Username</span>
+              <span class="info-row__value">{{ profile.username }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label"><ui-icon name="mail" size="16"></ui-icon> Email</span>
+              <span class="info-row__value">{{ profile.email }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__label"><ui-icon name="phone" size="16"></ui-icon> Phone</span>
+              <span class="info-row__value">{{ profile.phone }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Orders ===================== -->
+        <section *ngIf="activeTab === 'orders'" class="profile__tab" data-reveal="fade-up">
+          <div class="profile__section-head">
+            <div>
+              <h2 class="profile__section-title">Your Orders</h2>
+              <p class="profile__section-sub">A quick look at your recent purchases.</p>
+            </div>
+          </div>
+
+          <div class="orders">
+            <article *ngFor="let order of orders" class="order-card">
+              <div class="order-card__top">
+                <div class="order-card__id">
+                  <span class="order-card__id-label">Order</span>
+                  <span class="order-card__id-value">{{ order.id }}</span>
+                </div>
+                <span class="badge" [class.badge--delivered]="order.status === 'Delivered'"
+                  [class.badge--shipped]="order.status === 'Shipped'"
+                  [class.badge--processing]="order.status === 'Processing'">
+                  {{ order.status }}
+                </span>
+              </div>
+              <div class="order-card__body">
+                <div class="order-card__thumb">
+                  <ui-icon name="package" size="22"></ui-icon>
+                </div>
+                <div class="order-card__meta">
+                  <h3 class="order-card__name">{{ order.name }}</h3>
+                  <p class="order-card__price">₹{{ order.price.toLocaleString('en-IN') }}</p>
+                </div>
+                <a class="u-link order-card__view" href="#" (click)="$event.preventDefault()">
+                  View Order <ui-icon name="arrow-right" size="15"></ui-icon>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== Wishlist ===================== -->
+        <section *ngIf="activeTab === 'wishlist'" class="profile__tab" data-reveal="fade-up">
+          <div class="profile__section-head">
+            <div>
+              <h2 class="profile__section-title">Your Wishlist</h2>
+              <p class="profile__section-sub">The pieces you have saved for later.</p>
+            </div>
+          </div>
+
+          <div *ngIf="wishlistProducts.length; else emptyWishlist" class="profile__wish-grid">
+            <app-product-card
+              *ngFor="let product of wishlistProducts"
+              [product]="product"
+              data-reveal="fade-up"
+            ></app-product-card>
+          </div>
+
+          <ng-template #emptyWishlist>
+            <div class="empty">
+              <span class="empty__icon"><ui-icon name="heart" size="32"></ui-icon></span>
+              <h3 class="empty__title">Nothing saved yet.</h3>
+              <p class="empty__desc">
+                Tap the heart on any shirt you love and it will live here.
+              </p>
+              <a class="btn btn--primary" routerLink="/shop">
+                Explore Collection <ui-icon name="arrow-right" size="16"></ui-icon>
+              </a>
+            </div>
+          </ng-template>
+        </section>
+
+        <!-- ===================== Addresses ===================== -->
+        <section *ngIf="activeTab === 'addresses'" class="profile__tab" data-reveal="fade-up">
+          <div class="profile__section-head profile__section-head--row">
+            <div>
+              <h2 class="profile__section-title">Saved Addresses</h2>
+              <p class="profile__section-sub">Where we deliver your EVERMADE pieces.</p>
+            </div>
+            <button type="button" class="btn btn--primary" (click)="openNewAddress()">
+              <ui-icon name="plus" size="16"></ui-icon>
+              Add New Address
+            </button>
+          </div>
+
+          <div class="addresses">
+            <article *ngFor="let address of addresses" class="address-card">
+              <div class="address-card__head">
+                <span class="address-card__label">{{ address.label }}</span>
+                <div class="address-card__actions">
+                  <button type="button" class="address-card__btn" aria-label="Edit address" (click)="openEditAddress(address)">
+                    <ui-icon name="pencil" size="15"></ui-icon>
+                  </button>
+                  <button type="button" class="address-card__btn" aria-label="Delete address" (click)="deleteAddress(address.id)">
+                    <ui-icon name="trash" size="15"></ui-icon>
+                  </button>
+                </div>
+              </div>
+              <p class="address-card__name">{{ address.name }}</p>
+              <p class="address-card__line">{{ address.line }}</p>
+              <p class="address-card__city">{{ address.city }}{{ address.state ? ', ' + address.state : '' }} &middot; {{ address.pincode }}</p>
+              <p class="address-card__country">{{ address.country }}</p>
+              <div class="address-card__foot">
+                <button type="button" class="btn btn--ghost" (click)="openEditAddress(address)">Edit</button>
+                <button type="button" class="btn btn--ghost" (click)="deleteAddress(address.id)">Delete</button>
+              </div>
+            </article>
+
+            <button type="button" class="address-card address-card--new" (click)="openNewAddress()">
+              <ui-icon name="plus" size="22"></ui-icon>
+              <span>Add New Address</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===================== Settings ===================== -->
+        <section *ngIf="activeTab === 'settings'" class="profile__tab" data-reveal="fade-up">
+          <div class="profile__section-head">
+            <div>
+              <h2 class="profile__section-title">Account Settings</h2>
+              <p class="profile__section-sub">Manage your details, password and preferences.</p>
+            </div>
+          </div>
+
+          <div class="settings">
+            <div class="panel">
+              <div class="panel__head">
+                <h2 class="panel__title">Personal Details</h2>
+                <button type="button" class="btn btn--outline" (click)="openEdit()">
+                  <ui-icon name="pencil" size="15"></ui-icon>
+                  Edit
+                </button>
+              </div>
+              <div class="info-row">
+                <span class="info-row__label"><ui-icon name="user" size="16"></ui-icon> Full Name</span>
+                <span class="info-row__value">{{ profile.name }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-row__label"><ui-icon name="mail" size="16"></ui-icon> Email</span>
+                <span class="info-row__value">{{ profile.email }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-row__label"><ui-icon name="phone" size="16"></ui-icon> Phone</span>
+                <span class="info-row__value">{{ profile.phone }}</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h2 class="panel__title">Password</h2>
+              </div>
+              <form (ngSubmit)="savePassword()">
+                <label class="field">
+                  <span class="field__label">Current Password</span>
+                  <span class="field__control">
+                    <ui-icon name="lock" size="17"></ui-icon>
+                    <input class="input" type="password" name="current" placeholder="Current password" [(ngModel)]="password.current" />
+                  </span>
+                </label>
+                <div class="profile__pwd-grid">
+                  <label class="field">
+                    <span class="field__label">New Password</span>
+                    <span class="field__control">
+                      <ui-icon name="lock" size="17"></ui-icon>
+                      <input class="input" type="password" name="next" placeholder="New password" [(ngModel)]="password.next" />
+                    </span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Confirm Password</span>
+                    <span class="field__control">
+                      <ui-icon name="shield" size="17"></ui-icon>
+                      <input class="input" type="password" name="confirm" placeholder="Confirm password" [(ngModel)]="password.confirm" />
+                    </span>
+                  </label>
+                </div>
+                <button type="submit" class="btn btn--primary">Update Password</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h2 class="panel__title">Notifications</h2>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title">Order updates</p>
+                  <p class="setting-row__desc">Delivery, shipping and status alerts.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" [(ngModel)]="notif.order" name="notifOrder" />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title">New arrivals &amp; offers</p>
+                  <p class="setting-row__desc">Be first to know about fresh drops.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" [(ngModel)]="notif.promo" name="notifPromo" />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title">SMS updates</p>
+                  <p class="setting-row__desc">Short text messages about your orders.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" [(ngModel)]="notif.sms" name="notifSms" />
+                  <span class="switch__track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== Edit profile modal ===================== -->
+  <div *ngIf="editOpen" class="modal">
+    <div class="modal__backdrop" (click)="closeEdit()"></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <div class="modal__head">
+        <div>
+          <h2 class="modal__title" id="edit-title">Edit Profile</h2>
+          <p class="modal__sub">Keep your details up to date.</p>
+        </div>
+        <button type="button" class="modal__close" aria-label="Close" (click)="closeEdit()">
+          <ui-icon name="x" size="18"></ui-icon>
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveEdit()">
+        <label class="field">
+          <span class="field__label">Full Name</span>
+          <span class="field__control">
+            <ui-icon name="user" size="17"></ui-icon>
+            <input class="input" type="text" name="name" placeholder="Your full name" [(ngModel)]="editForm.name" />
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <span class="field__control">
+            <ui-icon name="mail" size="17"></ui-icon>
+            <input class="input" type="email" name="email" placeholder="you@example.com" [(ngModel)]="editForm.email" />
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label">Phone</span>
+          <span class="field__control">
+            <ui-icon name="phone" size="17"></ui-icon>
+            <input class="input" type="tel" name="phone" placeholder="+91 XXXXX XXXXX" [(ngModel)]="editForm.phone" />
+          </span>
+        </label>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--outline" (click)="closeEdit()">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== Address modal ===================== -->
+  <div *ngIf="addressOpen" class="modal">
+    <div class="modal__backdrop" (click)="closeAddress()"></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="address-title">
+      <div class="modal__head">
+        <div>
+          <h2 class="modal__title" id="address-title">Add New Address</h2>
+          <p class="modal__sub">Where should we deliver?</p>
+        </div>
+        <button type="button" class="modal__close" aria-label="Close" (click)="closeAddress()">
+          <ui-icon name="x" size="18"></ui-icon>
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveAddress()">
+        <div class="modal__grid modal__grid--2">
+          <label class="field">
+            <span class="field__label">Label</span>
+            <span class="field__control">
+              <ui-icon name="home" size="17"></ui-icon>
+              <input class="input" type="text" name="label" placeholder="Home" [(ngModel)]="addressForm.label" />
+            </span>
+          </label>
+          <label class="field">
+            <span class="field__label">Full Name</span>
+            <span class="field__control">
+              <ui-icon name="user" size="17"></ui-icon>
+              <input class="input" type="text" name="name" placeholder="Full name" [(ngModel)]="addressForm.name" />
+            </span>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">Phone</span>
+          <span class="field__control">
+            <ui-icon name="phone" size="17"></ui-icon>
+            <input class="input" type="tel" name="phone" placeholder="+91 XXXXX XXXXX" [(ngModel)]="addressForm.phone" />
+          </span>
+        </label>
+        <label class="field">
+          <span class="field__label">Address</span>
+          <span class="field__control">
+            <ui-icon name="map-pin" size="17"></ui-icon>
+            <textarea class="input" name="line" placeholder="Street, area, landmark" [(ngModel)]="addressForm.line"></textarea>
+          </span>
+        </label>
+        <div class="modal__grid modal__grid--2">
+          <label class="field">
+            <span class="field__label">City</span>
+            <span class="field__control">
+              <ui-icon name="map-pin" size="17"></ui-icon>
+              <input class="input" type="text" name="city" placeholder="City" [(ngModel)]="addressForm.city" />
+            </span>
+          </label>
+          <label class="field">
+            <span class="field__label">State</span>
+            <span class="field__control">
+              <ui-icon name="map-pin" size="17"></ui-icon>
+              <input class="input" type="text" name="state" placeholder="State" [(ngModel)]="addressForm.state" />
+            </span>
+          </label>
+        </div>
+        <div class="modal__grid modal__grid--2">
+          <label class="field">
+            <span class="field__label">Pincode</span>
+            <span class="field__control">
+              <ui-icon name="mail" size="17"></ui-icon>
+              <input class="input" type="text" name="pincode" placeholder="Pincode" [(ngModel)]="addressForm.pincode" />
+            </span>
+          </label>
+          <label class="field">
+            <span class="field__label">Country</span>
+            <span class="field__control">
+              <ui-icon name="globe" size="17"></ui-icon>
+              <input class="input" type="text" name="country" placeholder="India" [(ngModel)]="addressForm.country" />
+            </span>
+          </label>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--outline" (click)="closeAddress()">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

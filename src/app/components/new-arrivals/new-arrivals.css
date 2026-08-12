@@ -1,0 +1,47 @@
+.arrivals__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.arrivals__head .section-head {
+  margin-bottom: 0;
+}
+
+.arrivals__link {
+  flex-shrink: 0;
+  margin-bottom: 0.4rem;
+}
+
+.arrivals__rail {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.6rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.arrivals__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.arrivals__rail app-product-card {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .arrivals__rail app-product-card {
+    flex-basis: 46%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .arrivals__rail app-product-card {
+    flex-basis: 30%;
+  }
+}

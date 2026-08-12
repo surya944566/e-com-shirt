@@ -1,0 +1,22 @@
+<a
+  href="#shop"
+  class="collection-card"
+  [class.collection-card--wide]="wide"
+  [attr.aria-label]="'Explore ' + collection.name"
+>
+  <img
+    [src]="collection.image"
+    [alt]="collection.alt"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="collection-card__shade" aria-hidden="true"></div>
+  <div class="collection-card__content">
+    <h3 class="collection-card__title">{{ collection.name }}</h3>
+    <p class="collection-card__desc">{{ collection.description }}</p>
+    <span class="collection-card__link">
+      Explore
+      <ui-icon name="arrow-right" size="16"></ui-icon>
+    </span>
+  </div>
+</a>

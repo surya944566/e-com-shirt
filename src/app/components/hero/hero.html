@@ -1,0 +1,51 @@
+<section class="hero" [class.is-loaded]="loaded" id="home">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">Crafted for everyday</p>
+
+      <h1 class="hero__title">
+        Made to Wear.<br />
+        <span class="hero__accent">Made to <em>Last</em>.</span>
+      </h1>
+
+      <p class="hero__sub">
+        Premium shirts designed with timeless silhouettes, refined fabrics and effortless
+        style — built for the way you live.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#shop" class="btn btn--primary hero__cta">
+          Shop Collection <ui-icon name="arrow-right" size="18"></ui-icon>
+        </a>
+        <a href="#new-arrivals" class="btn btn--ghost hero__cta hero__cta--ghost">
+          Explore New Arrivals <ui-icon name="arrow-right" size="18"></ui-icon>
+        </a>
+      </div>
+
+      <div class="hero__trust">
+        <div class="hero__stars" aria-label="Rated 4.9 out of 5">
+          <ui-icon *ngFor="let star of [0, 1, 2, 3, 4]" name="star" size="15" [filled]="true"></ui-icon>
+        </div>
+        <p><strong>4.9/5</strong> from 12,000+ happy customers</p>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <figure class="hero__frame">
+        <img
+          src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=1100&q=80&auto=format&fit=crop"
+          alt="Man wearing an EVERMADE premium white shirt"
+          width="1000"
+          height="1250"
+          fetchpriority="high"
+        />
+        <div class="hero__glow" aria-hidden="true"></div>
+      </figure>
+
+      <div class="hero__pill">
+        <span class="hero__dot" aria-hidden="true"></span>
+        PREMIUM FABRIC · TIMELESS FIT
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+<div class="announce" aria-label="Announcements">
+  <div class="announce__track">
+    <ng-container *ngFor="let group of [0, 1]">
+      <div class="announce__group" *ngFor="let item of items" aria-hidden="true">
+        <span>{{ item }}</span>
+        <span class="announce__dot" aria-hidden="true"></span>
+      </div>
+    </ng-container>
+  </div>
+</div>

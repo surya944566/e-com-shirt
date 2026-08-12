@@ -1,0 +1,37 @@
+.announce {
+  overflow: hidden;
+  background: var(--brown);
+  color: #f3ece6;
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: 0.7rem;
+}
+
+.announce__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.announce:hover .announce__track {
+  animation-play-state: paused;
+}
+
+.announce__group {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.announce__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(243, 236, 230, 0.55);
+  flex-shrink: 0;
+}
